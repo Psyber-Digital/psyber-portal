@@ -122,8 +122,9 @@ export function BuildOffer({ step, back }: { step: Step | null; back: React.Reac
                 <path fill="currentColor" d="M10 1.5 3 4.2v5c0 4.3 3 7.9 7 9.3 4-1.4 7-5 7-9.3v-5zm-1.3 12-3.4-3.4 1.4-1.4 2 2 4.4-4.4 1.4 1.4z" />
               </svg>
               <span>
-                <b className="block font-disp text-[16px] text-off">14-day full refund.</b> Change your mind? Ask within 14 days of
-                paying and get every cent back (terms apply).
+                <b className="block font-disp text-[16px] text-off">14-day money-back guarantee.</b> Change your mind? Ask within 14 days of
+                paying and get every cent back.{" "}
+                <a href="/terms.html#refund" target="_blank" rel="noopener" className="underline">See terms 4.3</a>
               </span>
             </div>
             <p className="mt-3 text-[12px] leading-relaxed text-slate">

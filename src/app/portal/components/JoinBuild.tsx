@@ -50,7 +50,8 @@ export function JoinBuild({
           </p>
           <p className="mt-0.5 text-[13px] text-sec">That&rsquo;s just ${perDay} a day!</p>
           <p className="mt-1 font-disp text-[14.5px] font-semibold text-[#9be7b0]">
-            14-day full refund. Change your mind, get every cent back.
+            14-day money-back guarantee. Change your mind, get every cent back.{" "}
+            <a href="/terms.html#refund" target="_blank" rel="noopener" className="font-normal underline">Terms 4.3</a>
           </p>
           <label className="mt-3 flex items-start gap-2.5 text-[13px] leading-relaxed text-sec">
             <input type="checkbox" name="accept_renewal" required className="mt-1" />

@@ -206,11 +206,15 @@ const BUILD_OWN_TIME =
 const GUARANTEE =
   "We stay with you until your first paying coaching client signs, as long as you do the work and keep at it. That's our 90-Day Guarantee.";
 
+// Build's guarantee is the 14-day refund in terms 4.3, stated boldly (Don, 7 Dec 2026:
+// "14 day money back guarantee is fine"). Plain address: mail apps turn it into a link.
+const TERMS_43 = `14-day money-back guarantee: ${portalUrl("/terms.html#refund").replace(/^https?:\/\//, "")}`;
+
 // The line under the button. With a saving, the first year's price; then the full price.
 function priceLine(step: Step | null) {
   return step
-    ? `${usd(priceOf(step))} your first year, then ${usd(PRICE.yearly)} a year. Renews automatically each year until you cancel. Cancel online any time.`
-    : `${usd(PRICE.yearly)} a year. Renews automatically each year until you cancel. Cancel online any time.`;
+    ? `${usd(priceOf(step))} your first year, then ${usd(PRICE.yearly)} a year. Renews automatically each year until you cancel. Cancel online any time. ${TERMS_43}`
+    : `${usd(PRICE.yearly)} a year. Renews automatically each year until you cancel. Cancel online any time. ${TERMS_43}`;
 }
 
 export type DraftPerson = Pick<UpsellPerson, "created_at" | "lapsed_at" | "wants_one_on_one" | "session1_finished_at">;
@@ -372,7 +376,7 @@ export function draftFor(kind: UpsellKind, p: DraftPerson, now = new Date()): Dr
           finished
             ? "Choosing your niche opens the moment you join."
             : "Join, finish Session 1, and choosing your niche opens right after.",
-          "Change your mind within 14 days of paying? Ask, and you get a full refund.",
+          "Build comes with our 14-day money-back guarantee. Change your mind within 14 days of paying, and you get every cent back.",
         ],
         cta: { label: `Join Build for ${today}`, href: JOIN },
         after: [priceLine(step)],
@@ -438,9 +442,10 @@ export function draftFor(kind: UpsellKind, p: DraftPerson, now = new Date()): Dr
             ],
           },
           "We designed Build for people who want to go it alone and avoid the pitfalls. You get every session, all the resources, and a live drop-in every week.",
-          `It's ${usd(PRICE.yearly)} a year, under $84 a month, with a 14-day full refund. It renews automatically each year until you cancel.`,
+          `It's ${usd(PRICE.yearly)} a year, under $84 a month, with a 14-day money-back guarantee. It renews automatically each year until you cancel.`,
         ],
         cta: { label: "Join Build", href: JOIN },
+        after: [TERMS_43],
         ps: {
           link: {
             before: finished

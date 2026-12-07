@@ -267,13 +267,21 @@ export default function BuildPage() {
               Join Build™ now
             </Link>
           ) : null}
+          {/* Build's guarantee, stated boldly (Don, 7 Dec 2026: "14 day money back guarantee is fine"). Terms 4.3. */}
+          <p className="flex items-start gap-2 rounded-[10px] bg-[#13281c] px-3 py-2.5 text-[13.5px] leading-snug text-sec">
+            <span aria-hidden className="text-[#9be7b0]">✓</span>
+            <span>
+              <b className="font-disp font-semibold text-[#9be7b0]">14-day money-back guarantee.</b> Change your mind? Get every cent back.{" "}
+              <a href="/terms.html#refund" target="_blank" rel="noopener" className="underline">Terms 4.3</a>
+            </span>
+          </p>
           {/* What the free plan is, plainly (Don, 21 Nov 2026: no drop-ins). */}
           <p className="text-[12.5px] leading-relaxed text-slate">
             Free: Session 1, and a contact list for up to 50 names. Drop-ins come with full <Brand name="Build" />.
           </p>
           {/* Renewal and refund terms beside the buttons (terms 3.2, 4.1-4.4). */}
           <p className="text-[12px] leading-relaxed text-slate">
-            Renews automatically each year until you cancel. A full refund within 14 days of paying.
+            Renews automatically each year until you cancel. Cancel online any time.
           </p>
         </div>
       </section>
