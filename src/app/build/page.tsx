@@ -8,6 +8,7 @@ import { BuildDemo } from "./BuildDemo";
 import { CountUp, Reveal, SessionShowcase } from "./Showcase";
 import { ScrollScore } from "./ScrollScore";
 import { PromiseMoves } from "./PromiseMoves";
+import { FAQS, FIRST_WEEK, NAMED_PARTS, WORRIES } from "@/lib/buildOffer";
 
 // Public Build landing page. Rebuilt 22 Nov 2026 to Don's note on card N1:
 // "Don't talk about what it doesn't do ... make it sound revolutionary - a
@@ -47,13 +48,6 @@ const POWERS: [string, string][] = [
   ["Never let a warm lead go cold", "The portal tells you exactly who to follow up with, and when."],
 ];
 
-const INCLUDED = [
-  "All 7 sessions, each with its video, Working Sheet and Principle Card",
-  "Next Move, guiding every step",
-  "A live group drop-in every week",
-  "Room for your whole contact list: the people who’ll hear you’re coaching first (free holds 50)",
-  "Sprint or stroll. You set the pace.",
-];
 
 function Dot({ n }: { n: number }) {
   return (
@@ -74,7 +68,8 @@ export default function BuildPage() {
 
       {/* Hero */}
       <section className="text-center">
-        <div className="psy-eyebrow text-orange">Introducing <Brand name="Build" tm /></div>
+        {/* #8 (Don, 7 Dec 2026): the name says who it is for and what it is. No timeframe. */}
+        <div className="psy-eyebrow text-orange"><Brand name="Build" tm />: the coaching launch program for therapists</div>
         <h1 className="mx-auto mt-3 max-w-[720px] font-disp text-[34px] font-semibold leading-[1.1] text-off sm:text-[52px]">
           Launch your coaching program.{" "}
           <span className="bg-[linear-gradient(90deg,#FFA54A,#FF8D1E)] bg-clip-text text-transparent">One move at a time.</span>
@@ -164,14 +159,13 @@ export default function BuildPage() {
           <h2 className="mx-auto mt-2 max-w-[640px] font-disp text-[28px] font-semibold leading-tight text-off sm:text-[36px]">
             Go it alone. Skip the pitfalls. That’s what <Brand name="Build" /> is for!
           </h2>
+          {/* #19 CLOSER, "clarify" (Don, 7 Dec 2026): who it is for, in the terms' words (1.1). */}
+          <p className="mx-auto mt-3 max-w-[560px] text-[16px] text-sec">
+            For licensed therapists who want to launch a coaching program on their own. Every worry below has an answer inside.
+          </p>
         </div>
         <div className="mt-8 grid gap-3 sm:grid-cols-2">
-          {[
-            ["Not knowing where to start", "A clear place to start, and the whole road to launch mapped out."],
-            ["Too much information", "You see only what matters now, one session at a time."],
-            ["Months on the wrong thing", "Bring it to the live drop-in. Catch a wrong turn within a week, not months later."],
-            ["Quietly stalling in a busy month", "Pick up exactly where you left off. The drop-in gets you going again."],
-          ].map(([danger, fix]) => (
+          {WORRIES.map(([danger, fix]) => (
             <div key={danger} className="rounded-[16px] border border-line bg-[#121B2E] p-5">
               <div className="text-[13px] font-semibold text-slate line-through decoration-orange/70">{danger}</div>
               <div className="mt-1.5 font-disp text-[17px] font-semibold leading-snug text-off">{fix}</div>
@@ -234,14 +228,24 @@ export default function BuildPage() {
       <section className="mt-14 grid items-start gap-6 md:grid-cols-[1fr_320px] md:gap-8">
         <div className="psy-card p-6 sm:p-8">
           <h2 className="font-disp text-[22px] font-semibold text-off">What you get</h2>
+          {/* #6 (Don, 7 Dec 2026): each part by name. No made-up dollar values. */}
           <ul className="mt-5 space-y-3.5 text-[16px] text-sec">
-            {INCLUDED.map((b) => (
-              <li key={b} className="flex gap-3">
+            {NAMED_PARTS.map(([name, what]) => (
+              <li key={name} className="flex gap-3">
                 <span className="text-orange">✓</span>
-                <span>{b}</span>
+                <span><b className="font-disp font-semibold text-off">{name}.</b> {what}</span>
               </li>
             ))}
           </ul>
+          {/* #25 (Don, 7 Dec 2026): worth it from day one. */}
+          <div className="mt-6 rounded-[14px] border border-line bg-white/[0.02] p-4">
+            <div className="psy-eyebrow text-orange">Your first week</div>
+            <ul className="mt-2 space-y-1.5 text-[14.5px] text-sec">
+              {FIRST_WEEK.map((w) => (
+                <li key={w}>{w}</li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div className="psy-card flex flex-col gap-4 p-6">
@@ -286,6 +290,21 @@ export default function BuildPage() {
         </div>
       </section>
 
+      </Reveal>
+
+      {/* #19 CLOSER, "explain away concerns" (Don, 7 Dec 2026): the worries, answered. */}
+      <Reveal>
+      <section className="mt-14">
+        <h2 className="font-disp text-[22px] font-semibold text-off">Questions</h2>
+        <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+          {FAQS.map(([q, a]) => (
+            <div key={q} className="rounded-[14px] border border-line bg-[#121B2E] p-4">
+              <dt className="font-disp text-[15.5px] font-semibold text-off">{q}</dt>
+              <dd className="mt-1 text-[14px] leading-relaxed text-sec">{a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
       </Reveal>
 
       <Reveal>

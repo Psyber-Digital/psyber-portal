@@ -4,6 +4,7 @@ import { Brand } from "../components/Brand";
 import { Countdown } from "../components/Countdown";
 import { PRICE, type Step } from "@/lib/ladder";
 import { STRATEGY_CALL_URL } from "@/lib/upsellEmails";
+import { FAQS, FIRST_WEEK, NAMED_PARTS } from "@/lib/buildOffer";
 
 // The Build upgrade page body for a Foundations member (Don, card P1, 21 Nov
 // 2026). Split from page.tsx so it can be previewed with sample data.
@@ -31,13 +32,6 @@ export function BuildOffer({ step, back }: { step: Step | null; back: React.Reac
       <path fill="currentColor" d="M8.2 14.6 3.9 10.3l1.4-1.4 2.9 2.9 6.5-6.5 1.4 1.4z" />
     </svg>
   );
-  const inside = [
-    "A clear first step and a step-by-step roadmap, so you know where to start",
-    "Every session, each with its video, Working Sheet and Principle Card",
-    "Each session opens as you finish the one before, so you only work on what matters next",
-    "A live group drop-in every week, for help before a wrong turn costs you weeks",
-    "Sprint or stroll. You set the pace.",
-  ];
   const oneOnOne = [
     "Seven one-on-one sessions and three clinics to build your program",
     "Personal feedback on your niche, message, offer and program",
@@ -47,11 +41,11 @@ export function BuildOffer({ step, back }: { step: Step | null; back: React.Reac
       <path fill="currentColor" d="M8.2 14.6 3.9 10.3l1.4-1.4 2.9 2.9 6.5-6.5 1.4 1.4z" />
     </svg>
   );
+  // The shared Build answers (lib/buildOffer.ts), with one-on-one first for the
+  // member who wants more help (Hormozi #24, Don 7 Dec 2026).
   const faqs: [string, string][] = [
     ["Want full support?", "Choose one-on-one. We build your program with you, step by step, with personal feedback. It starts with a call."],
-    ["What if I have a busy month?", "Your sessions wait for you. Pick up where you left off, and bring anything you're stuck on to the weekly drop-in."],
-    ["Can I cancel?", "Yes, any time, online, from Manage billing on your account page. You keep access until the end of the period you've paid for."],
-    ["What happens to my contact list?", "It's yours. Export it any time. If you cancel Build, it stays with you on Build Free. If you close your account, it's deleted, so export it first."],
+    ...FAQS.filter(([q]) => q !== "Who is Build for?"),
   ];
 
   return (
@@ -138,8 +132,10 @@ export function BuildOffer({ step, back }: { step: Step | null; back: React.Reac
           {/* One-on-one beside Build, before payment, and hard to miss (Don, P1
               notes 21 Nov 2026: "barely noticeable", "add a question like want
               full support?"). Bullets are the approved one-on-one wording
-              (upsell email A, card m03). The guarantee is one-on-one only
-              (terms 5.2), so it sits here and never in the Build column. */}
+              (upsell email A, card m03). The 90-Day Guarantee is one-on-one only
+              (terms 5.2), so it sits in this box and never in the Build column.
+              Build's own guarantee is the 14-day money-back (terms 4.3), shown in
+              the Build column (Don, 7 Dec 2026). */}
           <div id="one-on-one" className="mt-4 overflow-hidden rounded-[18px] border-2 border-blue bg-[linear-gradient(160deg,rgba(30,144,255,0.18),rgba(30,144,255,0.04))] p-6">
             <div className="psy-eyebrow text-blue">One-on-one support</div>
             <h2 className="mt-1 font-disp text-[22px] font-semibold leading-snug text-off">Want full support?</h2>
@@ -182,14 +178,24 @@ export function BuildOffer({ step, back }: { step: Step | null; back: React.Reac
 
           <div className="psy-card p-6">
             <h2 className="font-disp text-[17px] font-semibold">What’s inside</h2>
+            {/* Hormozi #6 (Don, 7 Dec 2026): each part by name. */}
             <ul className="mt-3 space-y-2.5">
-              {inside.map((t) => (
-                <li key={t} className="flex gap-2.5 text-[14.5px] leading-relaxed text-sec">
+              {NAMED_PARTS.map(([name, what]) => (
+                <li key={name} className="flex gap-2.5 text-[14.5px] leading-relaxed text-sec">
                   {tick}
-                  <span>{t}</span>
+                  <span><b className="font-semibold text-off">{name}.</b> {what}</span>
                 </li>
               ))}
             </ul>
+            {/* Hormozi #25 (Don, 7 Dec 2026): worth it from day one. */}
+            <div className="mt-4 rounded-[12px] border border-line bg-white/[0.02] p-4">
+              <div className="psy-eyebrow text-orange">Your first week</div>
+              <ul className="mt-2 space-y-1.5 text-[14px] text-sec">
+                {FIRST_WEEK.map((w) => (
+                  <li key={w}>{w}</li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -231,6 +237,12 @@ export function BuildOffer({ step, back }: { step: Step | null; back: React.Reac
         </section>
 
       </div>
+      {/* Hormozi #24 (Don, 7 Dec 2026): after a "no", the easier step. Build Free is
+          free (terms 2.6); the saving runs out on its own date, shown above. */}
+      <p className="mt-8 text-center text-[14px] text-sec">
+        Not ready today? Keep going free with Session 1 and your contact list.{" "}
+        <Link href="/portal" className="font-semibold text-orange">Back to your next move →</Link>
+      </p>
       {back}
     </main>
   );

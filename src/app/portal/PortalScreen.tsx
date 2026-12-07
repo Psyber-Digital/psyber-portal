@@ -537,6 +537,13 @@ export async function PortalScreen({
           {current?.number === 1
             ? "Finish Session 1 and your niche session opens next."
             : "Now choose your niche. Every session you finish opens the next."}
+          {/* Hormozi #23 (Don, 7 Dec 2026): the next offer, on the confirmation. Terms 6.1:
+              what they've paid for Build, up to $1,000, while Build is active. */}
+          <span className="mt-2 block">
+            Want us beside you later? What you pay for <Brand name="Build" /> comes off one-on-one, up to $1,000, while
+            you&rsquo;re a member.{" "}
+            <a href="/portal/one-on-one" className="font-semibold text-blue">See one-on-one →</a>
+          </span>
         </p>
       )}
 

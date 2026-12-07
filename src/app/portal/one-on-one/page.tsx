@@ -119,6 +119,12 @@ export default async function OneOnOnePage() {
           >
             Book a call
           </a>
+          {/* Hormozi #24 (Don, 7 Dec 2026): the easier step after a "not yet". */}
+          {!build && (
+            <a href="/portal/billing" className="text-center text-[13px] font-semibold text-orange">
+              Not ready for one-on-one? Launch on your own with <Brand name="Build" /> →
+            </a>
+          )}
         </div>
       </div>
     </div>
