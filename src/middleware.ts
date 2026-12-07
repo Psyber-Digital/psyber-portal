@@ -1,5 +1,6 @@
 import { createServerClient, type SetAllCookies } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { SOURCE_COOKIE, SOURCE_MAX_AGE, sourceFromParams } from "@/lib/source";
 
 // Refreshes the Supabase session on every request and gates portal routes.
 // Unauthenticated users hitting a protected route are sent to /login.
@@ -11,6 +12,17 @@ import { NextResponse, type NextRequest } from "next/server";
 // access_week is current_week capped by tier: Foundations sees Session 1 only.
 // Offer Ladder build, stage 2 (ADR-0027).
 export async function middleware(request: NextRequest) {
+  // Public pages: only remember where the visitor came from (lib/source.ts).
+  // First touch wins, so a later visit never overwrites the original source.
+  if (["/", "/build", "/join"].includes(request.nextUrl.pathname)) {
+    const res = NextResponse.next({ request });
+    const src = sourceFromParams(request.nextUrl.searchParams);
+    if (src && !request.cookies.get(SOURCE_COOKIE)) {
+      res.cookies.set(SOURCE_COOKIE, src, { maxAge: SOURCE_MAX_AGE, path: "/", sameSite: "lax", httpOnly: true, secure: process.env.NODE_ENV === "production" });
+    }
+    return res;
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -83,5 +95,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/portal/:path*", "/admin/:path*", "/(session-\\d+)/:path*"],
+  matcher: ["/", "/build", "/join", "/portal/:path*", "/admin/:path*", "/(session-\\d+)/:path*"],
 };

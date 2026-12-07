@@ -112,6 +112,36 @@ export default async function MembersPage() {
         </ul>
       </section>
 
+      {/* Where sign-ups come from (Hormozi #13, Don 7 Dec 2026: measure, then double down).
+          Saved at sign-up from ?utm_source= or ?via= (lib/source.ts). "direct" = no tag. */}
+      <section className="mb-8">
+        <h2 className="mb-3 font-disp text-base font-semibold">Where sign-ups come from</h2>
+        {(() => {
+          const counts = new Map<string, { all: number; build: number }>();
+          for (const p of people ?? []) {
+            const g = gateOf.get(p.id);
+            if (!g) continue;
+            const src = String(((g.answers ?? {}) as Record<string, unknown>).source ?? "not recorded").split("/")[0];
+            const c = counts.get(src) ?? { all: 0, build: 0 };
+            c.all += 1;
+            if (p.tier === "build") c.build += 1;
+            counts.set(src, c);
+          }
+          const rows = Array.from(counts.entries()).sort((x, y) => y[1].all - x[1].all);
+          return rows.length === 0 ? (
+            <p className="text-sm text-slate">No sign-ups yet.</p>
+          ) : (
+            <ul className="grid gap-1 text-sm text-slate sm:grid-cols-2">
+              {rows.map(([src, c]) => (
+                <li key={src}>
+                  {src}: {c.all} signed up · {c.build} on Build
+                </li>
+              ))}
+            </ul>
+          );
+        })()}
+      </section>
+
       {groups.map((g) => {
         const rows = (people ?? []).filter((p) => p.tier === g.tier);
         return (
@@ -147,6 +177,7 @@ export default async function MembersPage() {
                     <summary className="flex cursor-pointer flex-wrap items-center gap-x-4 gap-y-1">
                       <span className="font-semibold">{p.full_name || p.email}</span>
                       <span className="text-slate">{p.email}</span>
+                      {a.source ? <span className="text-slate">from {String(a.source)}</span> : null}
                       {p.tier !== "pending" && (
                         <span>
                           Session {p.current_week}

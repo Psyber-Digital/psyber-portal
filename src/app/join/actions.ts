@@ -1,6 +1,7 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { SOURCE_COOKIE, cleanStoredSource } from "@/lib/source";
 import { redirect } from "next/navigation";
 import { confirmUrl } from "@/lib/authLink";
 import { turnstileOk } from "@/lib/turnstile";
@@ -162,6 +163,8 @@ export async function join(
           terms_version: TERMS_VERSION,
           terms_accepted_at: new Date().toISOString(),
           first: cleanFirst(raw.first),
+          // Where they came from (lib/source.ts). Cleaned again here: a cookie can be edited.
+          source: cleanStoredSource(cookies().get(SOURCE_COOKIE)?.value) || "direct",
         },
       },
     },
