@@ -238,9 +238,11 @@ export function BuildOffer({ step, back }: { step: Step | null; back: React.Reac
 
       </div>
       {/* Hormozi #24 (Don, 7 Dec 2026): after a "no", the easier step. Build Free is
-          free (terms 2.6); the saving runs out on its own date, shown above. */}
+          free (terms 2.6). Name the real loss, not comfort for waiting (COPY-STANDARD §23). */}
       <p className="mt-8 text-center text-[14px] text-sec">
-        Not ready today? Keep going free with Session 1 and your contact list.{" "}
+        {step
+          ? `Not ready today? Keep building free, but your $${step.off} off shrinks when the countdown ends.`
+          : "Not ready today? Keep building free, right where you left off."}{" "}
         <Link href="/portal" className="font-semibold text-orange">Back to your next move →</Link>
       </p>
       {back}

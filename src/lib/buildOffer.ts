@@ -14,26 +14,26 @@
 export const NAMED_PARTS: [string, string][] = [
   ["The 7 Sessions", "Each with its video, Working Sheet and Principle Card."],
   ["Next Move", "Your next step is always waiting. You never wonder what to do."],
-  ["The Weekly Drop-in", "Live answers on video, every single week."],
-  ["Your Contact List", "Room for everyone who’ll hear you’re coaching (Build Free holds 50)."],
-  ["Points, Levels and Badges", "Watch your launch move forward, chapter by chapter."],
+  ["The Weekly Drop-in", "Live answers on video, once a week. Bring your biggest question!"],
+  ["Your Contact List", "No limit on names. Never a current therapy client. (Build Free stops at 50.)"],
+  ["Points, Levels and Badges", "Earn big points for the moves that count, and level up your launch, chapter by chapter."],
 ];
 
 // #3: the worry, and the part of Build that answers it.
 export const WORRIES: [string, string][] = [
   ["Not knowing where to start", "A clear place to start, and the whole road to launch mapped out."],
   ["Too much information", "You see only what matters now, one session at a time."],
-  ["“Who am I to charge for this?”", "Session 1 tackles it head on, before you build anything."],
+  ["Second-guessing every decision", "Next Move puts your next step in front of you, every time."],
   ["Months on the wrong thing", "Bring it to the live drop-in. Catch a wrong turn within a week, not months later."],
-  ["Pricing and selling feel awkward", "Session 6 gives you your offer and the conversation, step by step."],
+  ["Guessing at your price and your pitch", "Session 6 gives you your offer, your price and your discovery call, step by step."],
   ["Quietly stalling in a busy month", "Pick up exactly where you left off. The drop-in gets you going again."],
 ];
 
 // #25: what the first week holds, so it feels worth it from day one.
 export const FIRST_WEEK: string[] = [
-  "Day one: your next move is already waiting for you.",
-  "This week: your first live drop-in.",
-  "Finish Session 1, and Session 2 opens: you choose your niche.",
+  "Day one: your next move is waiting, and the weekly drop-ins open to you.",
+  "This week: your first live drop-in. Bring your biggest question!",
+  "Session 2’s guided moves open the moment Session 1 is done: you choose your niche.",
 ];
 
 // #19: the worries a therapist brings, answered before the price.

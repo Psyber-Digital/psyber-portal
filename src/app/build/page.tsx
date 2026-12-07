@@ -161,7 +161,7 @@ export default function BuildPage() {
           </h2>
           {/* #19 CLOSER, "clarify" (Don, 7 Dec 2026): who it is for, in the terms' words (1.1). */}
           <p className="mx-auto mt-3 max-w-[560px] text-[16px] text-sec">
-            For licensed therapists who want to launch a coaching program on their own. Every worry below has an answer inside.
+            Built for independently licensed US therapists, practicing or retired, launching a coaching program on their own. Here’s every pitfall, and exactly how <Brand name="Build" /> gets you past it.
           </p>
         </div>
         <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -239,7 +239,7 @@ export default function BuildPage() {
           </ul>
           {/* #25 (Don, 7 Dec 2026): worth it from day one. */}
           <div className="mt-6 rounded-[14px] border border-line bg-white/[0.02] p-4">
-            <div className="psy-eyebrow text-orange">Your first week</div>
+            <div className="psy-eyebrow text-orange">Your first week in <Brand name="Build" /></div>
             <ul className="mt-2 space-y-1.5 text-[14.5px] text-sec">
               {FIRST_WEEK.map((w) => (
                 <li key={w}>{w}</li>
