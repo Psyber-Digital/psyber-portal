@@ -42,5 +42,5 @@ export const FAQS: [string, string][] = [
   ["What if I have a busy month?", "Your sessions wait for you. Pick up where you left off, and bring anything you’re stuck on to the weekly drop-in."],
   ["Can I cancel?", "Yes, any time, online, from Manage billing on your account page. You keep access until the end of the year you’ve paid for."],
   ["What if it isn’t for me?", "Ask within 14 days of paying and get every cent back. That’s our 14-day money-back guarantee."],
-  ["What happens to my contact list?", "It’s yours. Export it any time. If you cancel Build, it stays with you on Build Free."],
+  ["What happens to my contact list?", "It’s yours. Export it any time. If you cancel Build, it stays with you on Build Free. If you close your account, it’s deleted, so export it first."],
 ];

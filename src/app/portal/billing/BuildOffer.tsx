@@ -241,7 +241,9 @@ export function BuildOffer({ step, back }: { step: Step | null; back: React.Reac
           free (terms 2.6). Name the real loss, not comfort for waiting (COPY-STANDARD §23). */}
       <p className="mt-8 text-center text-[14px] text-sec">
         {step
-          ? `Not ready today? Keep building free, but your $${step.off} off shrinks when the countdown ends.`
+          ? step.next
+            ? `Not ready today? Keep building free, but your $${step.off} off drops to $${step.next.off} when the countdown ends.`
+            : `Not ready today? Keep building free, but your $${step.off} off ends when the countdown ends.`
           : "Not ready today? Keep building free, right where you left off."}{" "}
         <Link href="/portal" className="font-semibold text-orange">Back to your next move →</Link>
       </p>
