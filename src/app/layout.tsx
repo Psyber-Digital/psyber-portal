@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins, Open_Sans } from "next/font/google";
 import "./globals.css";
+import { VisitCounter } from "./VisitCounter";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -30,6 +31,7 @@ export default function RootLayout({
     <html lang="en" className={`${poppins.variable} ${openSans.variable}`}>
       <body className="min-h-screen bg-ink font-body text-off antialiased">
         {children}
+        <VisitCounter />
       </body>
     </html>
   );
